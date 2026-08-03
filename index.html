@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compassion Unites — Cross-Sector Alliance for Mental Health</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #122B48;        /* Deep Slate Navy */
+            --primary-light: #1A3C63;  /* Lighter Navy */
+            --accent: #2B7A78;         /* Compassion Teal */
+            --accent-hover: #205E5C;   /* Dark Teal */
+            --gold: #D4AF37;           /* Gold Accent */
+            --bg-light: #F8FAFC;       /* Off-white background */
+            --text-dark: #1E293B;      /* Charcoal text */
+            --text-muted: #64748B;     /* Muted grey text */
+            --white: #FFFFFF;
+            --border: #E2E8F0;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-serif: 'Merriweather', Georgia, serif;
+            --container-width: 1200px;
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.75rem; font-weight: 700; }
+        h2 { font-size: 2.25rem; font-weight: 700; }
+        h3 { font-size: 1.5rem; font-weight: 600; }
+        p { margin-bottom: 1rem; color: var(--text-dark); }
+        .subtitle { color: var(--text-muted); font-size: 1.125rem; max-width: 700px; margin-bottom: 2rem; }
+
+        /* --- UTILITIES & LAYOUT --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-dark {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .section-dark h2, .section-dark p {
+            color: var(--white);
+        }
+
+        .text-center { text-align: center; }
+        .text-center .subtitle { margin-left: auto; margin-right: auto; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--primary);
+        }
+
+        .btn-gold:hover {
+            background-color: #C19E2E;
+        }
+
+        /* --- HEADER & NAV --- */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- SECTION 1: HERO --- */
+        .hero {
+            padding: 6rem 0 5rem;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .trust-bar {
+            display: flex;
+            gap: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item .number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-item .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-card {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-card h3 {
+            color: var(--white);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-card ul {
+            list-style: none;
+        }
+
+        .hero-card li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .hero-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* --- SECTION 2: THE CHALLENGE --- */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .card-alert {
+            border-top: 4px solid #E53E3E;
+        }
+
+        .card-solution {
+            border-top: 4px solid var(--accent);
+        }
+
+        /* --- SECTION 3: SECTOR TRACKS --- */
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .sector-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-space-between;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .sector-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .sector-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .sector-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- SECTION 4: ENGINE --- */
+        .engine-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            position: relative;
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .step-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- SECTION 5: RESEARCH & FOUNDER --- */
+        .research-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .quote-box {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-style: italic;
+            border-left: 4px solid var(--gold);
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .citation-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .citation-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* --- SECTION 6: DECLARATION FORM --- */
+        .form-wrapper {
+            max-width: 600px;
+            margin: 2rem auto 0 auto;
+            background-color: var(--primary-light);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--white);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #0B192C;
+            color: #94A3B8;
+            padding: 4rem 0 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.875rem;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero-grid, .comparison-grid, .research-wrapper, .engine-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            
+            .nav-links { display: none; } /* Hide for simplicity in single code file */
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .trust-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Compassion <span>Unites</span></a>
+            <ul class="nav-links">
+                <li><a href="#challenge">The Vision</a></li>
+                <li><a href="#sectors">Sector Tracks</a></li>
+                <li><a href="#engine">Alliance Model</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#declaration" class="btn btn-primary" style="padding: 0.5rem 1rem; color: white;">Sign Declaration</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-left">
+                <span class="eyebrow">Cross-Sector Alliance for Mental Health</span>
+                <h1>Uniting Global Institutions to Solve the Mental Health Crisis Through Community Infrastructure.</h1>
+                <p class="subtitle">Clinical care alone cannot solve a global epidemic of isolation. Compassion Unites bridges healthcare, faith communities, enterprise, and academia to build scalable, preventive mental wellness ecosystems worldwide.</p>
+                
+                <div class="hero-actions">
+                    <a href="#declaration" class="btn btn-primary">Sign the Declaration</a>
+                    <a href="#sectors" class="btn btn-secondary">Explore Sector Solutions</a>
+                </div>
+
+                <div class="trust-bar">
+                    <div class="stat-item">
+                        <div class="number">8+</div>
+                        <div class="label">Institutional Sectors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">100k+</div>
+                        <div class="label">Lives Impacted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">Peer-Reviewed</div>
+                        <div class="label">Harvard & Mayo Citations</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-card">
+                    <h3>The Coalition Mandate</h3>
+                    <ul>
+                        <li>Bridging the gap between clinical systems and daily community life.</li>
+                        <li>Deploying research-backed non-pharmacological protocols globally.</li>
+                        <li>Equipping trusted local leaders with preventive mental health tools.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE CHALLENGE -->
+    <section id="challenge" class="section section-light">
+        <div class="container">
+            <div class="text-center">
+                <h2>The Paradox of Modern Healthcare</h2>
+                <p class="subtitle">We are spending more on clinical interventions than ever, yet global distress continues to rise exponentially.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="card card-alert">
+                    <h3>The Clinical Bottleneck</h3>
+                    <p>Mental ill-health is rarely just a clinical issue—it is a structural crisis of belonging, purpose, and daily social infrastructure.</p>
+                    <p>Relying solely on downstream clinical treatment leaves millions waiting for help until a severe personal crisis strikes.</p>
+                </div>
+
+                <div class="card card-solution">
+                    <h3>Community-Led Prevention</h3>
+                    <p>By equipping trusted local infrastructure—faith hubs, university campuses, corporate teams, and civic centers—with evidence-based tools, we create upstream support networks.</p>
+                    <p>Preventing mental health crises before they begin reduces systemic burdens and saves lives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SECTOR TRACKS -->
+    <section id="sectors" class="section">
+        <div class="container">
+            <div class="text-center">
+                <h2>Every Sector Has a Role to Play</h2>
+                <p class="subtitle">Discover how your institution can integrate compassion-backed mental health solutions into its existing operational footprint.</p>
+            </div>
+
+            <div class="sector-grid">
+                <div class="sector-card">
+                    <div>
+                        <div class="sector-icon">🏛️</div>
+                        <h3>Faith & Community</h3>
+                        <p>Empower local faith and community leaders with non-clinical referral pathways and evidence-backed wellbeing practices.</p>
+                    </div>
+                    <a href="#" class="sector-link">Explore Faith Tracks →</a>
+                </div>
+
+                <div class="sector-card">
+                    <div>
+                        <div class="sector-icon">💼</div>
+                        <h3>Enterprise</h3>
+                        <p>Reduce burnout, strengthen workplace resilience, and extend enterprise health programs to broader community outcomes.</p>
+                    </div>
+                    <a href="#" class="sector-link">Explore Enterprise Solutions →</a>
+                </div>
+
+                <div class="sector-card">
+                    <div>
+                        <div class="sector-icon">⚖️</div>
+                        <h3>Civic & Government</h3>
+                        <p>Strengthen public safety frameworks by integrating non-profit, community, and clinical resources into unified civic systems.</p>
+                    </div>
+                    <a href="#" class="sector-link">Explore Civic Partnerships →</a>
+                </div>
+
+                <div class="sector-card">
+                    <div>
+                        <div class="sector-icon">🎓</div>
+                        <h3>Universities & Campus</h3>
+                        <p>Launch peer-supported mental health models through our Compassion Champions initiative for student bodies.</p>
+                    </div>
+                    <a href="#" class="sector-link">Explore Campus Programs →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE ENGINE -->
+    <section id="engine" class="section section-light">
+        <div class="container">
+            <div class="text-center">
+                <h2>The Alliance Engine</h2>
+                <p class="subtitle">A clear, structured path from institutional commitment to measurable local impact.</p>
+            </div>
+
+            <div class="engine-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Declare</h3>
+                    <p>Institutions sign the Declaration of Compassionate Action, committing leadership, resources, and visibility to global solutions.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Research</h3>
+                    <p>We partner with leading academic institutions to measure and validate non-pharmacological, community-delivered interventions.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Convene</h3>
+                    <p>Cross-sector summits break down silos between clinicians, corporate executives, policymakers, and spiritual heads.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h3>Activate</h3>
+                    <p>Deploy trained facilitators, digital tools, and peer support networks directly into workplaces, campuses, and centers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: RESEARCH & FOUNDER -->
+    <section id="research" class="section">
+        <div class="container">
+            <div class="research-wrapper">
+                <div class="research-left">
+                    <h2>Anchored in Research, Driven by Purpose</h2>
+                    <div class="quote-box">
+                        "Compassion is not merely a moral sentiment—it is a measurable, scalable intervention for human resilience."
+                    </div>
+                    <p><strong>— Dr. Ishan Shivanand</strong><br><span style="color: var(--text-muted);">Founder & Convener of Compassion Unites</span></p>
+                </div>
+
+                <div class="research-right">
+                    <div class="card">
+                        <h3>Evidence Highlights</h3>
+                        <ul class="citation-list">
+                            <li><strong>Clinical Validation:</strong> Protocols backed by research citations across Mayo Clinic, University of Cincinnati, and Harvard T.H. Chan studies.</li>
+                            <li><strong>Measurable Outcomes:</strong> Peer-reviewed evidence showing significant reductions in severe stress, anxiety, and burnout markers.</li>
+                            <li><strong>Neutral Coalition Ground:</strong> An open, multi-faith, and multi-sector coalition welcoming all evidence-proven approaches.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: DECLARATION FORM -->
+    <section id="declaration" class="section section-dark text-center">
+        <div class="container">
+            <h2>Join the Global Declaration</h2>
+            <p class="subtitle" style="color: #CBD5E1;">The Declaration of Compassionate Action is a pledge by institutional leaders to prioritize community-backed mental health. Join global organizations driving systemic change.</p>
+
+            <div class="form-wrapper">
+                <form onsubmit="event.preventDefault(); alert('Thank you for taking action with Compassion Unites.');">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="e.g. Dr. Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Institutional Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="name@organization.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sector">Primary Sector</label>
+                        <select id="sector" class="form-control" required>
+                            <option value="">Select your sector...</option>
+                            <option value="faith">Faith & Community</option>
+                            <option value="enterprise">Enterprise / Business</option>
+                            <option value="civic">Government / Public Policy</option>
+                            <option value="academia">University / Education</option>
+                            <option value="other">Other Institution</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 1rem;">Sign the Declaration Today</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo" style="color: var(--white);">Compassion <span style="color: var(--accent);">Unites</span></a>
+                    <p style="margin-top: 1rem; color: #94A3B8; font-size: 0.9rem;">Building cross-sector alliances to solve the global mental health crisis through community infrastructure and evidence-based practice.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#challenge">Vision & Mission</a></li>
+                        <li><a href="#research">Founder & Leadership</a></li>
+                        <li><a href="#engine">Alliance Model</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Sectors</h4>
+                    <ul>
+                        <li><a href="#sectors">Faith & Community</a></li>
+                        <li><a href="#sectors">Enterprise</a></li>
+                        <li><a href="#sectors">Civic & Policy</a></li>
+                        <li><a href="#sectors">Academia</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Action</h4>
+                    <ul>
+                        <li><a href="#declaration">Sign Declaration</a></li>
+                        <li><a href="#research">Research Citations</a></li>
+                        <li><a href="#declaration">Request Briefing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Compassion Unites Alliance. All rights reserved. | Built for Global Mental Health Equity
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
